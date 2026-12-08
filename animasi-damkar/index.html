@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Sehari Jadi Damkar</title>
-<meta name="claude:search" content="Pemutar animasi 2D vertikal 9:16 berdurasi 60 detik tentang satu shift 24 jam petugas pemadam kebakaran fiktif, Bang Raka, yang lebih sering menangkap ular daripada memadamkan api. Penonton bisa memutar, menggeser linimasa, melompat ke tiap adegan, menyalakan subtitle, suara sintetis, dan zona aman TikTok. Tampil seperti layar ponsel di samping daftar adegan bergaya papan tugas pos damkar. Juga disebut animatic, storyboard animasi, video edukasi, atau konten TikTok di balik layar profesi.">
+<meta name="claude:search" content="Pemutar animasi 2D vertikal 9:16 berdurasi sekitar 70 detik, dengan voice over, tentang satu shift 24 jam petugas pemadam kebakaran fiktif, Bang Raka, yang lebih sering menangkap ular daripada memadamkan api. Penonton bisa memutar, menggeser linimasa, melompat ke tiap adegan, menyalakan subtitle, suara sintetis, dan zona aman TikTok. Tampil seperti layar ponsel di samping daftar adegan bergaya papan tugas pos damkar. Juga disebut animatic, storyboard animasi, video edukasi, atau konten TikTok di balik layar profesi.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -76,7 +76,7 @@ body.render .phone{position:fixed;left:0;top:0;width:1080px;height:1920px;border
 <body>
 <header class="band"><div class="wrap">
 <h1>Sehari Jadi Damkar</h1>
-<p class="lede">Animasi 2D vertikal 60 detik, 8 adegan, dibuat dari naskah produksi: Bang Raka bercerita satu shift 24 jam yang lebih sering mengurus ular, tawon, dan cincin nyangkut daripada api.</p>
+<p class="lede">Animasi 2D vertikal sekitar 70 detik, 8 adegan, dengan voice over, dibuat dari naskah produksi: Bang Raka bercerita satu shift 24 jam yang lebih sering mengurus ular, tawon, dan cincin nyangkut daripada api.</p>
 </div></header>
 <main class="band"><div class="wrap grid">
 <section class="phone" aria-label="Layar animasi">
@@ -99,7 +99,7 @@ body.render .phone{position:fixed;left:0;top:0;width:1080px;height:1920px;border
 <section class="panel" aria-label="Kontrol dan daftar adegan">
 <div class="ctl">
 <button class="pb" id="play" aria-label="Putar"><svg width="22" height="24" viewBox="0 0 22 24" aria-hidden="true"><path id="pi" d="M3 2 L20 12 L3 22 Z" fill="#fff"/></svg></button>
-<div class="time"><b id="cur">00:00</b> <span>/ 01:00</span></div>
+<div class="time"><b id="cur">00:00</b> <span id="tot">/ 01:00</span></div>
 <div class="now" id="now">1 · Hook</div>
 </div>
 <div class="track"><div class="segs" id="segs"></div><div class="prog" id="prog"></div><input type="range" id="seek" min="0" max="1439" step="1" value="0" aria-label="Posisi waktu"></div>
@@ -109,7 +109,7 @@ body.render .phone{position:fixed;left:0;top:0;width:1080px;height:1920px;border
 <label><input type="checkbox" id="safe"> Zona aman TikTok</label>
 </div>
 <ol class="list" id="list"></ol>
-<p class="note">Belum ada rekaman voice over, jadi subtitle memuat naskah narasi. Musik dan efek suara disintesis langsung di browser. Tombol: <kbd>Spasi</kbd> putar/jeda, <kbd>←</kbd> <kbd>→</kbd> geser 1 detik, <kbd>,</kbd> <kbd>.</kbd> geser 1 frame.</p>
+<p class="note">Voice over: suara AI <a href="https://elevenlabs.io">ElevenLabs</a> ("Jeffry"). Subtitle dan gerak mulut Bang Raka mengikuti waktu tiap kata. Musik dan efek suara disintesis langsung di browser. Tombol: <kbd>Spasi</kbd> putar/jeda, <kbd>←</kbd> <kbd>→</kbd> geser 1 detik, <kbd>,</kbd> <kbd>.</kbd> geser 1 frame.</p>
 <details><summary>Sumber fakta di video</summary><ul>
 <li>Shift 07.30–07.30, radius 50 m, cincin ±20 menit: <a href="https://mojok.co/liputan/damkar-jakarta-timur-sudin-gulkarmat-jaktim-mobil-pemadam-kebakaran/">Mojok, 24 Jam Bersama Damkar Jakarta Timur (2021)</a></li>
 <li>Kobra dimasukkan ke galon; 4.950 laporan non-kebakaran vs 1.039 kebakaran s.d. 7 Agustus 2025: <a href="https://www.jawapos.com/jabodetabek/2509260001/fakta-unik-petugas-damkar-jakarta-lebih-sering-urus-hewan-ketimbang-memadamkan-api">JawaPos (2025)</a></li>
@@ -118,9 +118,11 @@ body.render .phone{position:fixed;left:0;top:0;width:1080px;height:1920px;border
 </ul></details>
 </section>
 </div></main>
+<script src="vo-data.js"></script>
 <script>
 {
-const W=1080,H=1920,FPS=24,DUR=60,F=1/FPS;
+let DUR=60;
+const W=1080,H=1920,FPS=24,F=1/FPS;
 const C={red:'#D7263D',redD:'#A51C2E',navy:'#1F3A5F',navyD:'#152A45',yel:'#F4B400',cream:'#F6EFE3',wall:'#EADCC6',night:'#14213D',fire:'#FF7A00',dawn:'#6D597A',ink:'#1B1A24',skin:'#C98B5E',steel:'#C9D1D9'};
 const SN='#6B6A2E',SNB='#D8C98A';
 
@@ -130,8 +132,10 @@ const P=(t,a,b)=>cl((t-a)/(b-a));
 const L=(a,b,u)=>a+(b-a)*u;
 const eo=u=>1-(1-u)**3, ei=u=>u**3, eio=u=>u<.5?4*u**3:1-((2-2*u)**3)/2;
 const rnd=n=>{const x=Math.sin(n*127.1+311.7)*43758.5453;return x-Math.floor(x)};
-const pop=(t,t0,d=10*F)=>{if(t<t0)return 0;const u=P(t,t0,t0+d);return u<.6?1.1*eo(u/.6):1.1-.1*eio((u-.6)/.4)};
-const rise=(t,t0,d=6*F)=>{const e=eo(P(t,t0,t0+d));return{dy:40*(1-e),o:e}};
+const popO=(x,d=10*F)=>{if(x<0)return 0;const u=cl(x/d);return u<.6?1.1*eo(u/.6):1.1-.1*eio((u-.6)/.4)};
+const pop=(t,t0,d)=>popO(Uf(t)-Uf(t0),d);
+const riseO=(x,d=6*F)=>{const e=eo(cl(x/d));return{dy:40*(1-e),o:e}};
+const rise=(t,t0,d)=>riseO(Uf(t)-Uf(t0),d);
 const blink=(t,s=0)=>((t*24+s*29)%88)<3?'blink':'n';
 const fmt=s=>{s=Math.max(0,Math.floor(s));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 const dots=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
@@ -400,7 +404,7 @@ function s2(lt,t){
   const px=sx+dx*kk,py=sy+dy*kk,sw=walk?Math.sin(l*16)*14:0;
   c+=G(`translate(${px} ${py}) rotate(${ang}) scale(1 ${sq})`,Ci(-40,sw,15,C.skin,{sw:6})+Ci(40,-sw,15,C.skin,{sw:6})+El(0,0,42,24,C.navy,{sw:7})+Ci(0,0,25,C.yel,{sw:7})+Ci(0,0,10,C.red,{st:false}));
   if(l>2.05&&l<2.7)c+=T(px-70,py-40,'!',{s:80,fill:C.red,st:'#fff',sw:10});
-  c+=sc(560,1290,pop(t,9.3),R(-215,-62,430,108,C.navy,{r:54})+T(0,24,'maks. 50 m',{s:66,fill:C.yel}));
+  c+=sc(560,1240,pop(t,TV.m50),R(-215,-62,430,108,C.navy,{r:54})+T(0,24,'maks. 50 m',{s:66,fill:C.yel}));
   return c;
 }
 function htBig(lt){
@@ -499,9 +503,9 @@ function s4(lt,t){
   }
   if(lt<4.9){
     const fo=1-P(lt,4.6,4.9);let txt='';
-    [['jepit',230,19.15],['angkat',540,20.45],['galon',850,21.75]].forEach(([w,x,t0])=>{const r=rise(t,t0);if(r.o>0)txt+=G(`translate(0 ${r.dy})`,T(x,282,w,{s:76,fill:C.navy,st:'#fff',sw:14}),` opacity="${r.o}"`)});
-    if(t>=20.45)txt+=Ci(385,256,12,C.yel,{sw:5});
-    if(t>=21.75)txt+=Ci(695,256,12,C.yel,{sw:5});
+    [['jepit',230,TV.lab[0]],['angkat',540,TV.lab[1]],['galon',850,TV.lab[2]]].forEach(([w,x,t0])=>{const r=rise(t,t0);if(r.o>0)txt+=G(`translate(0 ${r.dy})`,T(x,282,w,{s:76,fill:C.navy,st:'#fff',sw:14}),` opacity="${r.o}"`)});
+    if(t>=TV.lab[1])txt+=Ci(385,256,12,C.yel,{sw:5});
+    if(t>=TV.lab[2])txt+=Ci(695,256,12,C.yel,{sw:5});
     c+=G('translate(0 0)',txt,` opacity="${fo}"`);
   }
   return c;
@@ -590,13 +594,13 @@ function s7(lt,t){
   const hs=Math.sin(t*16)*(lt>3.7&&lt<5.4?8:0);
   w+=G('translate(1080 0)',R(-20,780,1120,310,'#A08E9C',{st:false})+[60,400,740].map(x=>R(x,850,280,240,'#5E4E66',{r:6})).join('')+person(Object.assign({},RAKA,{x:225,y:1560,s:.9,helm:C.yel,eyes:lt>4?'happy':'tired',mouth:'smile',aR:[75,15+hs],aL:[12,0]}))+person({x:855,y:1560,s:.9,skin:'#8D5A3B',helm:C.yel,eyes:blink(t,3),mouth:'smile',aL:[75,15+hs],aR:[12,0]}));
   c+=G(`translate(${-pan} 0)`,w);
-  c+=sc(500,300,pop(t,49.4),R(-410,-70,820,124,'#fff',{r:62,op:.92,st:false})+T(0,26,'07.30 — serah terima',{s:72,fill:C.navy}));
+  c+=sc(500,300,pop(t,TV.serah),R(-410,-70,820,124,'#fff',{r:62,op:.92,st:false})+T(0,26,'07.30 — serah terima',{s:72,fill:C.navy}));
   return c;
 }
 function s8(lt,t){
   lt=Math.max(0,lt);
   let c=R(0,0,W,H,C.cream,{st:false})+R(-10,1440,W+20,490,'#EADCC6')+Ci(470,330,250,'#F0E3CE',{st:false});
-  const base=1150,mh=520,b1=eo(P(t,52.45,52.45+18*F)),b2=eo(P(t,53.95,53.95+18*F));
+  const base=1150,mh=520,b1=eo(P(t,TV.b1,TV.b1+18*F)),b2=eo(P(t,TV.b2,TV.b2+18*F));
   const h1=mh*b1,h2=mh*1039/4950*b2;
   if(h1>1)c+=R(80,base-h1,180,h1+14,C.navy,{r:16});
   if(h2>1)c+=R(380,base-h2,180,h2+14,C.fire,{r:16});
@@ -606,15 +610,15 @@ function s8(lt,t){
   if(b2>.5)c+=T(320,base-40,'vs',{s:48,fill:'#4A6080'});
   if(b1>0)c+=T(170,base+56,'non-kebakaran',{f:'p',s:36,w:600});
   if(b2>0)c+=T(470,base+56,'kebakaran',{f:'p',s:36,w:600});
-  const fn=P(t,54.3,54.6);
+  const fn=P(t,TV.b2+.35,TV.b2+.65);
   if(fn>0)c+=T(70,1290,'*DKI Jakarta s.d. 7 Agustus 2025',{f:'p',s:34,w:500,a:'start',fill:C.navy,op:(fn*.85).toFixed(2)});
-  [iconSnake,iconWasp,iconRing].forEach((ic,i)=>{c+=sc(170,720+i*150,pop(t,55.3+i*.375,6*F),Ci(0,0,62,'#fff',{sw:7})+ic())});
-  const p1=pop(t,57.35);
+  [iconSnake,iconWasp,iconRing].forEach((ic,i)=>{c+=sc(170,720+i*150,pop(t,TV.ic[i],6*F),Ci(0,0,62,'#fff',{sw:7})+ic())});
+  const p1=pop(t,TV.n113);
   c+=sc(470,330,p1,T(0,80,'113',{s:240,fill:C.red,st:'#fff',sw:20}));
-  c+=sc(470,470,pop(t,57.6),T(0,18,'darurat umum: 112',{f:'p',s:48,w:600,fill:C.navy,st:C.cream,sw:8}));
-  const pt=lt<1.0?0:lt<3.6?1:lt<5.3?0:2,pu=pt===1?eo(P(lt,1.0,1.3)):pt===2?eo(P(lt,5.3,5.6)):0;
+  c+=sc(470,470,pop(t,TV.n113+.18),T(0,18,'darurat umum: 112',{f:'p',s:48,w:600,fill:C.navy,st:C.cream,sw:8}));
+  const pt=t<TV.b1-.3?0:t<TV.jadi?1:t<TV.tel-.1?0:2,pu=pt===1?eo(P(t,TV.b1-.3,TV.b1)):pt===2?eo(P(t,TV.tel-.1,TV.tel+.2)):0;
   const aL=pt===1?[L(10,110,pu),0]:pt===2?[L(10,160,pu),L(0,10,pu)]:[10,0];
-  const end=lt>7.3;
+  const end=t>TV.end8;
   c+=person(Object.assign({},RAKA,{x:800,y:1660,s:.9,helm:C.yel,eyes:end?'wink':blink(t,7),mouth:end?'smile':lipAt(t),aL,aR:[14,0],pL:pt?{k:'point'}:null,bob:Math.abs(Math.sin(lt*4))*4}));
   return c;
 }
@@ -631,24 +635,44 @@ const SC=[
   {a:35,b:46,n:'Kebakaran malam',vo:'Jam sebelas malam. Kali ini beneran: rumah terbakar. Target kami, kurang dari 15 menit sudah sampai. Semua latihan seharian, dipakai sekarang.',os:'Hitung mundur "15:00"',c:'#14213D'},
   {a:46,b:52,n:'Serah terima',vo:'Subuh, mobil kami cuci. Jam setengah delapan, tugas pindah ke regu berikutnya.',os:'"07.30 — serah terima"',c:'#6D597A'},
   {a:52,b:60,n:'Fakta + ajakan',vo:'Di Jakarta, laporan non-kebakaran hampir lima kali lipat laporan kebakaran. Jadi kalau ada ular, tawon, atau cincin nyangkut, jangan nekat. Telepon 113.',os:'"4.950 vs 1.039*" dan "113"',c:'#E7D8BF'}];
-const SUB=[
-  [.15,1.75,'Jam setengah delapan pagi aku masuk kerja...'],[1.75,3.0,'dan baru boleh pulang besok pagi.'],[3.0,3.95,'Jam setengah delapan juga.'],
-  [4.15,5.6,'Habis apel, semua mobil dinyalakan,'],[5.6,6.9,'sirene dites satu-satu.'],[6.9,7.6,'Terus?'],[7.6,9.2,'Kami nggak boleh jauh-jauh.'],[9.2,10.9,'Maksimal 50 meter dari pos.'],
-  [11.15,12.9,'Jam sepuluh, radio bunyi.'],[13.3,15.2,'Di kepalaku: kebakaran!'],[15.3,16.1,'Ternyata...'],[16.1,18.0,'ular kobra masuk dapur warga.'],
-  [19.1,21.9,'Jepit, angkat, masukin galon.'],[22.9,23.8,'Beres.'],[23.9,25.6,'Ibu yang punya rumah langsung lega...'],[25.6,26.9,'terus nawarin teh.'],
-  [27.15,28.6,'Siangnya: cincin nyangkut di jari.'],[28.8,31.0,'Dua puluh menit kami potong pelan-pelan.'],[31.2,32.6,'Bukan api,'],[32.6,34.8,'tapi buat yang punya jari, ini darurat.'],
-  [35.15,36.4,'Jam sebelas malam.'],[36.4,38.2,'Kali ini beneran: rumah terbakar.'],[38.4,41.6,'Target kami, kurang dari 15 menit sudah sampai.'],[41.8,45.6,'Semua latihan seharian, dipakai sekarang.'],
-  [46.15,48.0,'Subuh, mobil kami cuci.'],[48.2,51.8,'Jam setengah delapan, tugas pindah ke regu berikutnya.'],
-  [52.15,53.5,'Di Jakarta, laporan non-kebakaran'],[53.5,54.9,'hampir lima kali lipat laporan kebakaran.'],[55.0,56.0,'Jadi kalau ada ular, tawon,'],[56.0,57.1,'atau cincin nyangkut, jangan nekat.'],[57.3,59.9,'Telepon 113.']];
+/* ---------- voice over + time map ---------- */
+// Waktu kata voice over per adegan (detik sejak awal klip, sesudah dipercepat 1,1x). Ditulis oleh vo/build_vo.py.
+/*VOW*/const VOW=[[[0.145,0.291,"Jam"],[0.364,0.545,"setengah"],[0.582,0.8,"delapan"],[0.945,1.236,"pagi"],[1.309,1.382,"aku"],[1.455,1.673,"masuk"],[2.109,2.666,"kerja..."],[2.788,2.909,"dan"],[3.018,3.127,"baru"],[3.2,3.345,"boleh"],[3.418,3.636,"pulang"],[3.709,3.927,"besok"],[4.073,4.545,"pagi."],[5.115,5.164,"Jam"],[5.236,5.455,"setengah"],[5.491,5.745,"delapan"],[5.818,6.545,"juga."]],[[0.0,0.291,"Habis"],[0.509,0.945,"apel,"],[1.018,1.236,"semua"],[1.309,1.527,"mobil"],[1.575,2.4,"dinyalakan,"],[2.473,2.836,"sirene"],[2.873,3.273,"dites"],[3.321,3.782,"satu-satu."],[4.145,4.618,"Terus?"],[4.8,4.945,"Kami"],[4.982,5.091,"nggak"],[5.164,5.273,"boleh"],[5.309,5.891,"jauh-jauh."],[6.109,6.618,"Maksimal"],[6.691,7.091,"50"],[7.127,7.418,"meter"],[7.491,7.636,"dari"],[7.709,8.291,"pos."]],[[0.0,0.218,"Jam"],[0.291,0.727,"sepuluh,"],[1.091,1.382,"radio"],[1.455,2.0,"bunyi."],[2.243,2.255,"Di"],[2.327,3.018,"kepalaku:"],[3.2,3.964,"kebakaran!"],[4.955,5.709,"Ternyata..."],[5.964,6.182,"ular"],[6.255,6.618,"kobra"],[6.691,6.873,"masuk"],[6.909,7.127,"dapur"],[7.164,7.855,"warga."]],[[0.0,0.655,"Jepit,"],[0.727,1.309,"angkat,"],[1.382,1.673,"masukin"],[1.745,2.109,"galon."],[2.4,3.055,"Beres."],[3.418,3.636,"Ibu"],[3.709,3.782,"yang"],[3.855,4.0,"punya"],[4.109,4.364,"rumah"],[4.436,4.873,"langsung"],[5.055,5.818,"lega..."],[6.618,6.909,"terus"],[6.982,7.345,"nawarin"],[7.418,8.0,"teh."]],[[0.0,0.8,"Siangnya:"],[1.018,1.382,"cincin"],[1.418,1.818,"nyangkut"],[1.855,1.891,"di"],[1.964,2.4,"jari."],[2.836,2.909,"Dua"],[2.982,3.127,"puluh"],[3.2,3.564,"menit"],[3.709,3.855,"kami"],[4.0,4.364,"potong"],[4.436,5.127,"pelan-pelan."],[5.309,5.527,"Bukan"],[5.6,6.182,"api,"],[6.218,6.4,"tapi"],[6.509,6.618,"buat"],[6.655,6.691,"yang"],[6.764,6.909,"punya"],[6.982,7.564,"jari,"],[7.673,7.782,"ini"],[7.891,8.655,"darurat."]],[[0.073,0.218,"Jam"],[0.291,0.509,"sebelas"],[0.655,1.018,"malam."],[1.382,1.527,"Kali"],[1.6,1.673,"ini"],[1.745,2.473,"beneran:"],[2.545,2.764,"rumah"],[2.836,3.491,"terbakar."],[3.927,4.145,"Target"],[4.218,4.727,"kami,"],[4.8,4.945,"kurang"],[5.018,5.091,"dari"],[5.164,5.455,"15"],[5.527,5.673,"menit"],[5.709,5.891,"sudah"],[6.0,6.691,"sampai."],[6.8,7.055,"Semua"],[7.127,7.345,"latihan"],[7.418,8.073,"seharian,"],[8.145,8.509,"dipakai"],[8.582,9.164,"sekarang."]],[[0.145,0.909,"Subuh,"],[1.091,1.309,"mobil"],[1.382,1.527,"kami"],[1.6,2.145,"cuci."],[2.691,2.836,"Jam"],[2.909,3.091,"setengah"],[3.127,3.673,"delapan,"],[3.855,4.145,"tugas"],[4.182,4.436,"pindah"],[4.509,4.582,"ke"],[4.655,4.764,"regu"],[4.8,5.6,"berikutnya."]],[[0.073,0.145,"Di"],[0.255,0.909,"Jakarta,"],[1.091,1.382,"laporan"],[1.455,2.036,"non-kebakaran"],[2.109,2.4,"hampir"],[2.545,2.764,"lima"],[2.836,2.982,"kali"],[3.055,3.345,"lipat"],[3.418,3.636,"laporan"],[3.709,4.4,"kebakaran."],[4.582,4.873,"Jadi"],[4.945,5.091,"kalau"],[5.164,5.309,"ada"],[5.382,5.891,"ular,"],[5.927,6.4,"tawon,"],[6.473,6.582,"atau"],[6.618,6.836,"cincin"],[6.873,7.418,"nyangkut,"],[7.455,7.709,"jangan"],[7.818,8.436,"nekat."],[8.509,8.873,"Telepon"],[9.018,10.109,"113."]]];/*VOW*/
+// Per adegan: k = jangkar [detik di klip VO, detik lokal animasi]; end = panjang adegan dari awal klip; ch = jumlah kata per baris subtitle.
+// Di antara jangkar, animasi diregangkan atau dipadatkan supaya gerak penting jatuh di kata yang pas.
+const LEAD=.12,VOS=[
+  {k:[[2.45,1.4],[4.35,2.6],[5.05,3.35],[5.3,3.62]],end:6.8,ch:[7,6,4]},
+  {k:[[2.6,1.7],[3.2,2.3],[4.0,3.5],[6.7,5.55]],end:8.54,ch:[5,3,1,4,5]},
+  {k:[[2.15,2.2],[4.8,4.62],[5.65,5.2]],end:8.15,ch:[4,3,1,5]},
+  {k:[[2.9,4.1],[3.35,4.6],[5.0,5.6],[6.65,6.7]],end:8.3,ch:[4,1,6,3]},
+  {k:[[1.0,.6],[6.15,5.8],[6.25,5.9]],end:8.95,ch:[5,6,2,7]},
+  {k:[[1.25,1.2],[6.75,5.5]],end:10.6,ch:[3,5,8,5]},
+  {k:[[2.25,2.5],[3.3,3.6]],end:5.85,ch:[4,8]},
+  {k:[],end:11.2,ch:[4,6,5,5,2]}];
+const WARP=[[0,0]],CLIP=[];
+{let A=0;SC.forEach((s,i)=>{const v=VOS[i];CLIP.push(A+LEAD);v.k.forEach(([vt,lt])=>WARP.push([A+LEAD+vt,s.a+lt]));A+=LEAD+v.end;WARP.push([A,s.b])});
+ DUR=Math.round(A*FPS)/FPS;WARP[WARP.length-1][0]=DUR}
+function pw(x,ix,iy){const a=WARP,n=a.length;let i=1;while(i<n-1&&x>a[i][ix])i++;const p=a[i-1],q=a[i];return p[iy]+(q[iy]-p[iy])*(x-p[ix])/(q[ix]-p[ix])}
+function Wf(T){return pw(T,0,1)}
+function Uf(t){return pw(t,1,0)}
+function kAt(t){const a=WARP;let i=1;while(i<a.length-1&&t>=a[i][1])i++;return(a[i][0]-a[i-1][0])/(a[i][1]-a[i-1][1])}
+const NF=Math.round(DUR*FPS),SCO=SC.map(s=>({a:Uf(s.a),b:Uf(s.b)}));
+const WORDS=VOW.flatMap((ws,i)=>ws.map(w=>[CLIP[i]+w[0],CLIP[i]+w[1],w[2]]));
+const AW=(i,k)=>Wf(CLIP[i]+VOW[i][k][0]),vEnd=i=>CLIP[i]+VOW[i][VOW[i].length-1][1];
+const SUB=[];
+VOS.forEach((v,i)=>{let k=0;v.ch.forEach(n=>{const g=VOW[i].slice(k,k+n);k+=n;if(g.length)SUB.push([CLIP[i]+g[0][0]-.06,CLIP[i]+g[g.length-1][1],g.map(w=>w[2]).join(' ')])})});
+SUB.forEach((x,i)=>{const nx=SUB[i+1];x[1]=nx&&nx[0]-x[1]<1.2?nx[0]-.02:x[1]+.4});
+const DUCK=[];WORDS.forEach(w=>{const l=DUCK[DUCK.length-1];if(l&&w[0]-l[1]<1.0)l[1]=w[1];else DUCK.push([w[0],w[1]])});
+const TV={m50:AW(1,13),lab:[AW(3,0),AW(3,1),AW(3,3)],serah:AW(6,4),b1:AW(7,3),b2:AW(7,8),ic:[AW(7,13),AW(7,14),AW(7,16)],jadi:AW(7,10),tel:AW(7,20),n113:AW(7,21),end8:Wf(vEnd(7)+.35)};
 function lipAt(t){
-  const s=SUB.find(x=>t>=x[0]&&t<x[1]);if(!s)return 'rest';
-  const tq=Math.floor(t*12)/12,ch=(s[2][Math.floor(P(tq,s[0],s[1]-.15)*s[2].length)]||' ').toLowerCase();
-  if(ch==='a')return 'A';if(ch==='e')return 'E';if(ch==='i'||ch==='o')return 'IO';if(ch==='u')return 'U';if('mbp'.includes(ch))return 'MBP';if(/[a-z0-9]/.test(ch))return 'E';return 'rest';
+  const T=Math.floor(Uf(t)*12)/12,w=WORDS.find(x=>T>=x[0]&&T<x[1]);if(!w)return 'rest';
+  const s=w[2].toLowerCase().replace(/[^a-z0-9]/g,'')||' ',ch=s[Math.min(s.length-1,Math.floor(P(T,w[0],w[1]-.06)*s.length))];
+  if(ch==='a')return 'A';if(ch==='e')return 'E';if(ch==='i'||ch==='o')return 'IO';if(ch==='u')return 'U';if('mbp'.includes(ch))return 'MBP';return 'E';
 }
 function wrap(s,n){const w=s.split(' '),out=[];let l='';w.forEach(x=>{if((l+' '+x).trim().length>n&&l){out.push(l);l=x}else l=(l+' '+x).trim()});if(l)out.push(l);return out}
 function subs(t){
   const s=SUB.find(x=>t>=x[0]&&t<x[1]);if(!s)return '';
-  const lines=wrap(s[2],24),r=rise(t,s[0]),fs=56,lh=72,bw=Math.max(...lines.map(l=>l.length))*fs*.57+72,bh=lines.length*lh+30,y0=1496-bh;
+  const lines=wrap(s[2],24),r=riseO(t-s[0]),fs=56,lh=72,bw=Math.max(...lines.map(l=>l.length))*fs*.57+72,bh=lines.length*lh+30,y0=1496-bh;
   let c=R(500-bw/2,y0,bw,bh,'#141622',{st:false,r:28,op:.8});
   lines.forEach((l,i)=>c+=T(500,y0+15+lh*i+54,esc(l),{f:'p',s:fs,w:600,fill:'#fff'}));
   return G(`translate(0 ${r.dy.toFixed(1)})`,c,` opacity="${r.o.toFixed(2)}"`);
@@ -661,21 +685,32 @@ function safeZone(){
 /* ---------- draw ---------- */
 const V=document.getElementById('v'),opt={sub:true,safe:false,snd:true};
 function scene(i,t){return SCN[i](t-SC[i].a,t)}
-function draw(t){
-  let i=SC.findIndex(s=>t<s.b);if(i<0)i=SC.length-1;
-  const s=SC[i],TW=3*F;let out,from=-1,u=0;
-  if(i<SC.length-1&&t>s.b-TW){from=i;u=(t-(s.b-TW))/(2*TW)}
-  else if(i>0&&t<s.a+TW){from=i-1;u=(t-(s.a-TW))/(2*TW)}
+function draw(T){
+  const t=Wf(T);
+  let i=SCO.findIndex(s=>T<s.b);if(i<0)i=SC.length-1;
+  const s=SCO[i],TW=3*F;let out,from=-1,u=0;
+  if(i<SC.length-1&&T>s.b-TW){from=i;u=(T-(s.b-TW))/(2*TW)}
+  else if(i>0&&T<s.a+TW){from=i-1;u=(T-(s.a-TW))/(2*TW)}
   if(from>=0){const e=eio(cl(u));out=G(`translate(${(-W*e).toFixed(1)} 0)`,scene(from,t),' filter="url(#wb)"')+G(`translate(${(W*(1-e)).toFixed(1)} 0)`,scene(from+1,t),' filter="url(#wb)"')}
   else out=scene(i,t);
-  if(opt.sub)out+=subs(t);
+  if(opt.sub)out+=subs(T);
   if(opt.safe)out+=safeZone();
   V.innerHTML=out;
 }
 
 /* ---------- audio ---------- */
 function noiseBuf(ctx){const b=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate),d=b.getChannelData(0);let s=12345;for(let i=0;i<d.length;i++){s=s*16807%2147483647;d[i]=s/1073741823.5-1}return b}
-function mkBus(ctx){const comp=ctx.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=4;comp.connect(ctx.destination);const m=ctx.createGain();m.gain.value=.9;m.connect(comp);const mus=ctx.createGain();mus.gain.value=.32;mus.connect(m);const fx=ctx.createGain();fx.gain.value=.8;fx.connect(m);return{ctx,m,comp,mus,fx,nb:noiseBuf(ctx)}}
+const MUS=.55,MUSD=.36,FXG=.8,FXD=.42,VOG=.95;
+function mkBus(ctx){const lim=ctx.createDynamicsCompressor();lim.threshold.value=-2;lim.knee.value=0;lim.ratio.value=20;lim.attack.value=.002;lim.release.value=.06;lim.connect(ctx.destination);
+  const comp=ctx.createDynamicsCompressor();comp.threshold.value=-16;comp.ratio.value=4;comp.connect(lim);
+  const m=ctx.createGain();m.gain.value=.9;m.connect(comp);const mus=ctx.createGain();mus.gain.value=MUS;mus.connect(m);const fx=ctx.createGain();fx.gain.value=FXG;fx.connect(m);
+  const vo=ctx.createGain();vo.gain.value=VOG;vo.connect(lim);return{ctx,m,comp,lim,mus,fx,vo,src:[],nb:noiseBuf(ctx)}}
+// musik dan efek turun saat Bang Raka bicara
+function duck(B,base,t0){const c=B.ctx.currentTime,inV=DUCK.some(([a,b])=>t0>=a-.12&&t0<b);
+  [[B.mus.gain,MUS,MUSD],[B.fx.gain,FXG,FXD]].forEach(([g,hi,lo])=>{g.setValueAtTime(inV?lo:hi,c);DUCK.forEach(([a,b])=>{if(a-.12>t0)g.setTargetAtTime(lo,base+a-.12,.04);if(b>t0)g.setTargetAtTime(hi,base+b+.05,.25)})})}
+function b64ab(s){const b=atob(s),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u.buffer}
+function decodeVO(ctx){return Promise.all((window.VO_AUDIO||[]).map(s=>ctx.decodeAudioData(b64ab(s))))}
+function playVO(B,bufs,base,t0){bufs.forEach((buf,i)=>{const at=CLIP[i];if(at+buf.duration<=t0)return;const s=B.ctx.createBufferSource(),off=Math.max(0,t0-at);s.buffer=buf;s.connect(B.vo);s.start(base+at+off,off);B.src.push(s)})}
 function env(g,t,a,d,pk){g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(pk,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)}
 function tone(B,dest,t,{type='sine',f=440,f2=0,a=.005,d=.3,g=.3}){const o=B.ctx.createOscillator(),v=B.ctx.createGain();o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+a+d);env(v,t,a,d,g);o.connect(v);v.connect(dest);o.start(t);o.stop(t+a+d+.05)}
 function noise(B,dest,t,{d=.2,a=.005,g=.3,type='bandpass',f=1000,f2=0,q=1}){const s=B.ctx.createBufferSource();s.buffer=B.nb;s.loop=true;const fl=B.ctx.createBiquadFilter();fl.type=type;fl.frequency.setValueAtTime(f,t);if(f2)fl.frequency.exponentialRampToValueAtTime(f2,t+a+d);fl.Q.value=q;const v=B.ctx.createGain();env(v,t,a,d,g);s.connect(fl);fl.connect(v);v.connect(dest);s.start(t,(t*7.3)%1.5);s.stop(t+a+d+.05)}
@@ -684,9 +719,9 @@ const NOTE=m=>440*2**((m-69)/12);
 const FX={
   tick:(B,t)=>noise(B,B.fx,t,{d:.03,g:.45,type:'highpass',f:3500}),
   bird:(B,t)=>{for(let i=0;i<3;i++)tone(B,B.fx,t+i*.11,{f:2600+i*300,f2:4200,d:.07,g:.1})},
-  engine:(B,t)=>{const x=held(B,B.fx,t,2.8,{type:'sawtooth',f:44,lp:420,g:.3,a:.25,r:.8,det:[0,-30]});noise(B,B.fx,t,{d:.45,g:.18,type:'lowpass',f:500})},
+  engine:(B,t,k=1)=>{const x=held(B,B.fx,t,2.8*k,{type:'sawtooth',f:44,lp:420,g:.22,a:.25,r:.8,det:[0,-30]});noise(B,B.fx,t,{d:.45,g:.18,type:'lowpass',f:500})},
   woop:(B,t)=>{const c=B.ctx,o=c.createOscillator(),v=c.createGain(),lp=c.createBiquadFilter();o.type='square';o.frequency.setValueAtTime(520,t);o.frequency.exponentialRampToValueAtTime(1300,t+.22);o.frequency.exponentialRampToValueAtTime(620,t+.45);lp.type='lowpass';lp.frequency.value=2200;env(v,t,.02,.45,.14);o.connect(lp);lp.connect(v);v.connect(B.fx);o.start(t);o.stop(t+.5)},
-  siren:(B,t)=>{const c=B.ctx,o=c.createOscillator(),v=c.createGain(),lp=c.createBiquadFilter();o.type='square';o.frequency.setValueAtTime(680,t);o.frequency.setValueAtTime(920,t+.45);lp.type='lowpass';lp.frequency.value=1700;v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(.09,t+.04);v.gain.setValueAtTime(.09,t+.86);v.gain.exponentialRampToValueAtTime(.0001,t+.9);o.connect(lp);lp.connect(v);v.connect(B.fx);o.start(t);o.stop(t+.92)},
+  siren:(B,t)=>{const c=B.ctx,o=c.createOscillator(),v=c.createGain(),lp=c.createBiquadFilter();o.type='square';o.frequency.setValueAtTime(680,t);o.frequency.setValueAtTime(920,t+.45);lp.type='lowpass';lp.frequency.value=1700;v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(.05,t+.04);v.gain.setValueAtTime(.05,t+.86);v.gain.exponentialRampToValueAtTime(.0001,t+.9);o.connect(lp);lp.connect(v);v.connect(B.fx);o.start(t);o.stop(t+.92)},
   whoosh:(B,t)=>noise(B,B.fx,t,{a:.12,d:.22,g:.32,type:'bandpass',f:350,f2:2800,q:.8}),
   zip:(B,t)=>noise(B,B.fx,t,{a:.05,d:.45,g:.16,type:'bandpass',f:600,f2:3200,q:4}),
   beep:(B,t)=>{tone(B,B.fx,t,{type:'square',f:1250,d:.07,g:.07});tone(B,B.fx,t+.12,{type:'square',f:1250,d:.07,g:.07})},
@@ -700,40 +735,41 @@ const FX={
   bloop:(B,t)=>tone(B,B.fx,t,{f:260,f2:820,d:.14,g:.3}),
   tok:(B,t)=>tone(B,B.fx,t,{type:'triangle',f:520,f2:300,d:.08,g:.35}),
   ting:(B,t)=>{tone(B,B.fx,t,{f:1760,d:1.2,g:.2});tone(B,B.fx,t,{f:2637,d:.9,g:.09})},
-  hum:(B,t)=>{const x=held(B,B.fx,t,5.1,{type:'sawtooth',f:118,lp:1400,g:.07,a:.2,r:.15,det:[0,12]});const l=B.ctx.createOscillator(),lg=B.ctx.createGain();l.frequency.value=7;lg.gain.value=300;l.connect(lg);lg.connect(x.fl.frequency);l.start(t);l.stop(t+5.1);noise(B,B.fx,t+.4,{a:.3,d:4.3,g:.06,type:'bandpass',f:3200,q:2})},
+  hum:(B,t,k=1)=>{const D=5.1*k,x=held(B,B.fx,t,D,{type:'sawtooth',f:118,lp:1400,g:.055,a:.2,r:.15,det:[0,12]});const l=B.ctx.createOscillator(),lg=B.ctx.createGain();l.frequency.value=7;lg.gain.value=300;l.connect(lg);lg.connect(x.fl.frequency);l.start(t);l.stop(t+D);noise(B,B.fx,t+.4,{a:.3,d:D-.8,g:.06,type:'bandpass',f:3200,q:2})},
   clink:(B,t)=>{tone(B,B.fx,t,{f:3200,d:.3,g:.16});tone(B,B.fx,t+.09,{f:2500,d:.25,g:.1})},
   sigh:(B,t)=>noise(B,B.fx,t,{a:.18,d:.8,g:.22,type:'bandpass',f:900,f2:350,q:.7}),
   fireBed:(B,t)=>{noise(B,B.fx,t,{a:.08,d:.45,g:.12,type:'lowpass',f:700});for(let i=0;i<5;i++)noise(B,B.fx,t+rnd(t*3+i)*.5,{d:.03,g:.25,type:'bandpass',f:1200+rnd(t+i*9)*2200,q:3})},
-  water:d=>(B,t)=>noise(B,B.fx,t,{a:.2,d,g:.1,type:'highpass',f:1600}),
-  rooster:(B,t)=>{const c=B.ctx,o=c.createOscillator(),bp=c.createBiquadFilter(),v=c.createGain();o.type='sawtooth';[[0,520],[.12,700],[.24,640],[.36,820],[.46,1080],[.95,1040],[1.15,700]].forEach(([dt,f])=>o.frequency.linearRampToValueAtTime(f,t+dt));bp.type='bandpass';bp.frequency.value=1500;bp.Q.value=1.6;v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(.2,t+.05);v.gain.setValueAtTime(.2,t+1.0);v.gain.exponentialRampToValueAtTime(.0001,t+1.2);o.connect(bp);bp.connect(v);v.connect(B.fx);o.start(t);o.stop(t+1.25)},
+  water:d=>(B,t,k=1)=>noise(B,B.fx,t,{a:.2,d:d*k,g:.07,type:'highpass',f:1600}),
+  rooster:(B,t)=>{const c=B.ctx,o=c.createOscillator(),bp=c.createBiquadFilter(),v=c.createGain();o.type='sawtooth';[[0,520],[.12,700],[.24,640],[.36,820],[.46,1080],[.95,1040],[1.15,700]].forEach(([dt,f])=>o.frequency.linearRampToValueAtTime(f,t+dt));bp.type='bandpass';bp.frequency.value=1500;bp.Q.value=1.6;v.gain.setValueAtTime(.0001,t);v.gain.exponentialRampToValueAtTime(.12,t+.05);v.gain.setValueAtTime(.12,t+1.0);v.gain.exponentialRampToValueAtTime(.0001,t+1.2);o.connect(bp);bp.connect(v);v.connect(B.fx);o.start(t);o.stop(t+1.25)},
   chime:(B,t)=>[1046,1318,1568,2093].forEach((f,i)=>tone(B,B.fx,t+i*.07,{f,d:.7,g:.12,type:'triangle'}))
 };
-const CUES=[],cue=(t,f)=>CUES.push({t,f});
+// cue(): waktu animasi (ikut diregangkan); mcue(): waktu tayang (musik dengan tempo tetap)
+const CA=[],CM=[],cue=(t,f)=>CA.push({t,f}),mcue=(t,f)=>CM.push({t,f,k:1});
 [.02,1,2,3].forEach(s=>cue(s,FX.tick));
 [1.9,2.7,3.4].forEach(s=>cue(s,FX.bird));
 cue(.25,FX.popS);cue(2.4,FX.popS);cue(2.55,FX.pop);
-[4,11,19,27,35,46,52].forEach(b=>cue(b-.14,FX.whoosh));
-cue(4.25,FX.engine);cue(5.7,FX.woop);cue(6.3,FX.woop);cue(7.45,FX.whoosh);cue(7.8,FX.zip);cue(9.3,FX.popS);cue(9.55,FX.boing);
+[4,11,19,27,35,46,52].forEach(b=>mcue(Uf(b)-.14,FX.whoosh));
+cue(4.25,FX.engine);cue(5.7,FX.woop);cue(6.3,FX.woop);cue(7.45,FX.whoosh);cue(7.8,FX.zip);cue(TV.m50,FX.popS);cue(9.55,FX.boing);
 cue(11.05,FX.beep);cue(11.2,FX.crackle);cue(12.0,FX.crackle);cue(13.2,FX.popS);cue(15.62,FX.pop);cue(15.62,FX.scratch);cue(16.0,FX.bwomp);cue(16.2,FX.whoosh);cue(16.55,FX.popS);cue(16.7,FX.popS);
-cue(19.15,FX.popS);cue(19.55,FX.snap);cue(20.3,FX.whoosh);cue(20.45,FX.popS);cue(21.6,FX.whoosh);cue(21.75,FX.popS);cue(22.7,FX.bloop);cue(23.1,FX.tok);cue(26.0,FX.ting);
+cue(TV.lab[0],FX.popS);cue(19.55,FX.snap);cue(20.3,FX.whoosh);cue(TV.lab[1],FX.popS);cue(21.6,FX.whoosh);cue(TV.lab[2],FX.popS);cue(22.7,FX.bloop);cue(23.1,FX.tok);cue(26.0,FX.ting);
 cue(27.3,FX.popS);cue(27.8,FX.hum);cue(32.9,FX.clink);cue(33.3,FX.sigh);
 cue(35.15,FX.popS);for(let s=35.6;s<41.2;s+=.9)cue(s,FX.siren);cue(36.3,FX.popS);for(let s=40.5;s<45.8;s+=.5)cue(s,FX.fireBed);cue(40.8,FX.water(4.6));
-cue(46.15,FX.water(2.3));cue(46.4,FX.rooster);cue(49.4,FX.popS);
-cue(52.45,FX.popS);cue(53.95,FX.popS);[0,1,2].forEach(i=>cue(55.3+i*.375,FX.pop));cue(57.35,FX.chime);cue(57.35,FX.pop);
+cue(46.15,FX.water(2.3));cue(46.4,FX.rooster);cue(TV.serah,FX.popS);
+cue(TV.b1,FX.popS);cue(TV.b2,FX.popS);TV.ic.forEach(x=>cue(x,FX.pop));cue(TV.n113,FX.chime);cue(TV.n113,FX.pop);
 const PROG=[[60,64,67],[55,59,62],[57,60,64],[53,57,60]];
-function band(t0,t1,o={}){for(let b=t0;b<t1-1e-6;b+=.5){const bar=Math.floor(b/2+1e-6)%4,bt=Math.round((b%2)/.5),ch=PROG[bar];
-  if(o.calm){ch.forEach((m,i)=>cue(b+i*.16,(B,t)=>tone(B,B.mus,t,{f:NOTE(m),d:.6,g:.07})));if(bt%2===0)cue(b,(B,t)=>tone(B,B.mus,t,{f:NOTE(ch[0]-24),d:.9,g:.2}));continue}
-  if(bt%2===0)cue(b,(B,t)=>tone(B,B.mus,t,{f:NOTE(ch[0]-24),d:.42,g:.3}));
-  cue(b,(B,t)=>ch.forEach((m,i)=>tone(B,B.mus,t+i*.014,{type:'triangle',f:NOTE(m),d:.22,g:.085})));
-  cue(b+.25,(B,t)=>noise(B,B.mus,t,{d:.035,g:.06,type:'highpass',f:6000}));
-  if(o.clap&&bt%2===1)cue(b,(B,t)=>noise(B,B.mus,t,{d:.07,g:.15,type:'bandpass',f:1400,q:.8}));}}
-band(2,13.2);band(17,35);band(46,52,{calm:true});band(52,60,{clap:true});
-cue(13.2,(B,t)=>held(B,B.mus,t,2.42,{type:'sawtooth',f:NOTE(38),lp:700,g:.16,a:1.6,r:.02,det:[-8,0,8]}));
-cue(13.2,(B,t)=>held(B,B.mus,t,2.42,{type:'sawtooth',f:NOTE(45),lp:900,g:.1,a:1.8,r:.02,det:[-6,6]}));
+function band(T0,T1,o={}){for(let b=T0;b<T1-1e-6;b+=.5){const r=b-T0+1e-6,bar=Math.floor(r/2)%4,bt=Math.floor((r%2)/.5),ch=PROG[bar];
+  if(o.calm){ch.forEach((m,i)=>mcue(b+i*.16,(B,t)=>tone(B,B.mus,t,{f:NOTE(m),d:.6,g:.07})));if(bt%2===0)mcue(b,(B,t)=>tone(B,B.mus,t,{f:NOTE(ch[0]-24),d:.9,g:.2}));continue}
+  if(bt%2===0)mcue(b,(B,t)=>tone(B,B.mus,t,{f:NOTE(ch[0]-24),d:.42,g:.3}));
+  mcue(b,(B,t)=>ch.forEach((m,i)=>tone(B,B.mus,t+i*.014,{type:'triangle',f:NOTE(m),d:.22,g:.085})));
+  mcue(b+.25,(B,t)=>noise(B,B.mus,t,{d:.035,g:.06,type:'highpass',f:6000}));
+  if(o.clap&&bt%2===1)mcue(b,(B,t)=>noise(B,B.mus,t,{d:.07,g:.15,type:'bandpass',f:1400,q:.8}));}}
+band(Uf(2),Uf(13.2));band(Uf(17),Uf(35));band(Uf(46),Uf(52),{calm:true});band(Uf(52),DUR-.3,{clap:true});
+cue(13.2,(B,t,k)=>held(B,B.mus,t,2.42*k,{type:'sawtooth',f:NOTE(38),lp:700,g:.16,a:1.6,r:.02,det:[-8,0,8]}));
+cue(13.2,(B,t,k)=>held(B,B.mus,t,2.42*k,{type:'sawtooth',f:NOTE(45),lp:900,g:.1,a:1.8,r:.02,det:[-6,6]}));
 for(let b=13.5,i=0;b<15.6;b+=.5,i++)cue(b,(B,t)=>tone(B,B.mus,t,{f:95,f2:55,d:.35,g:.2+i*.08}));
-for(let b=35.5;b<46;b+=.25){const bt=Math.round((b-35.5)/.25)%8;cue(b,(B,t)=>tone(B,B.mus,t,{type:'triangle',f:NOTE(45),d:.16,g:.13}));if(bt%4===0)cue(b,(B,t)=>tone(B,B.mus,t,{f:150,f2:45,d:.25,g:.45}))}
-for(let b=35.5;b<45.9;b+=2)cue(b,(B,t)=>{[57,60,64].forEach(m=>held(B,B.mus,t,2,{type:'sawtooth',f:NOTE(m-12),lp:850,g:.035,a:.4,r:.3,det:[-7,7]}))});
-CUES.sort((a,b)=>a.t-b.t);
+for(let b=Uf(35.5),n=0;b<Uf(46);b+=.25,n++){mcue(b,(B,t)=>tone(B,B.mus,t,{type:'triangle',f:NOTE(45),d:.16,g:.13}));if(n%4===0)mcue(b,(B,t)=>tone(B,B.mus,t,{f:150,f2:45,d:.25,g:.45}))}
+for(let b=Uf(35.5);b<Uf(46)-.1;b+=2)mcue(b,(B,t)=>{[57,60,64].forEach(m=>held(B,B.mus,t,2,{type:'sawtooth',f:NOTE(m-12),lp:850,g:.035,a:.4,r:.3,det:[-7,7]}))});
+const CUES=CA.map(c=>({t:Uf(c.t),f:c.f,k:kAt(c.t)})).concat(CM).sort((a,b)=>a.t-b.t);
 function wavB64(buf){const ch=buf.getChannelData(0),n=ch.length,sr=buf.sampleRate,ab=new ArrayBuffer(44+n*2),v=new DataView(ab),ws=(o,s)=>{for(let i=0;i<s.length;i++)v.setUint8(o+i,s.charCodeAt(i))};
   ws(0,'RIFF');v.setUint32(4,36+n*2,true);ws(8,'WAVE');ws(12,'fmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,sr,true);v.setUint32(28,sr*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);ws(36,'data');v.setUint32(40,n*2,true);
   for(let i=0;i<n;i++){const s=Math.max(-1,Math.min(1,ch[i]));v.setInt16(44+i*2,s<0?s*32768:s*32767,true)}
@@ -742,21 +778,24 @@ function wavB64(buf){const ch=buf.getChannelData(0),n=ch.length,sr=buf.sampleRat
 /* ---------- player ---------- */
 const $=id=>document.getElementById(id);
 const seek=$('seek'),cur=$('cur'),prog=$('prog'),now=$('now'),big=$('big'),pb=$('play'),pi=$('pi'),list=$('list');
-$('segs').innerHTML=SC.map(s=>`<i style="flex:${s.b-s.a};background:${s.c}"></i>`).join('');
-list.innerHTML=SC.map((s,i)=>`<li><button data-i="${i}"><span class="tm">${fmt(s.a)}–${fmt(s.b)}</span><b>${i+1} · ${esc(s.n)}</b><p>${esc(s.vo)}</p><p>Teks layar: ${esc(s.os)}</p></button></li>`).join('');
+$('segs').innerHTML=SC.map((s,i)=>`<i style="flex:${(SCO[i].b-SCO[i].a).toFixed(3)};background:${s.c}"></i>`).join('');
+list.innerHTML=SC.map((s,i)=>`<li><button data-i="${i}"><span class="tm">${fmt(SCO[i].a)}–${fmt(SCO[i].b)}</span><b>${i+1} · ${esc(s.n)}</b><p>${esc(s.vo)}</p><p>Teks layar: ${esc(s.os)}</p></button></li>`).join('');
 let t=0,playing=false,perf0=0,lastF=-1,curI=-1,AC=null,B=null,abase=0,ci=0;
-function sceneAt(tt){const i=SC.findIndex(s=>tt<s.b);return i<0?SC.length-1:i}
+function sceneAt(tt){const i=SCO.findIndex(s=>tt<s.b);return i<0?SC.length-1:i}
 function ui(tt){
-  seek.value=Math.min(1439,Math.floor(tt*FPS));cur.textContent=fmt(tt);prog.style.width=(tt/DUR*100).toFixed(2)+'%';
+  seek.value=Math.min(NF-1,Math.floor(tt*FPS));cur.textContent=fmt(tt);prog.style.width=(tt/DUR*100).toFixed(2)+'%';
   const i=sceneAt(tt);if(i!==curI){curI=i;now.textContent=`${i+1} · ${SC[i].n}`;[...list.children].forEach((li,k)=>li.classList.toggle('on',k===i))}
 }
 function show(tt){t=cl(tt,0,DUR-F);const f=Math.floor(t*FPS+1e-6);lastF=f;draw(f/FPS);ui(t)}
+let VOB=null;
 function startAudio(t0){
   if(!opt.snd)return;
-  try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume().catch(()=>{});B=mkBus(AC);abase=AC.currentTime+.06-t0;ci=CUES.findIndex(c=>c.t>=t0-.01);if(ci<0)ci=CUES.length}catch(e){B=null}
+  try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state!=='running')AC.resume().catch(()=>{});B=mkBus(AC);abase=AC.currentTime+.06-t0;duck(B,abase,t0);ci=CUES.findIndex(c=>c.t>=t0-.01);if(ci<0)ci=CUES.length;
+    if(window.VO_AUDIO){const BB=B,base=abase;VOB=VOB||decodeVO(AC);VOB.then(bufs=>{if(B===BB)playVO(BB,bufs,base,Math.max(t0,AC.currentTime+.03-base))}).catch(()=>{})}
+  }catch(e){B=null}
 }
-function stopAudio(){if(B){try{B.m.gain.setValueAtTime(0,AC.currentTime);B.comp.disconnect()}catch(e){}B=null}}
-function schedule(tt){if(!B)return;while(ci<CUES.length&&CUES[ci].t<=tt+.3){const a=abase+CUES[ci].t;if(a>=AC.currentTime-.02){try{CUES[ci].f(B,Math.max(a,AC.currentTime))}catch(e){}}ci++}}
+function stopAudio(){if(B){try{B.src.forEach(s=>{try{s.stop()}catch(e){}});B.lim.disconnect()}catch(e){}B=null}}
+function schedule(tt){if(!B)return;while(ci<CUES.length&&CUES[ci].t<=tt+.3){const a=abase+CUES[ci].t;if(a>=AC.currentTime-.02){try{CUES[ci].f(B,Math.max(a,AC.currentTime),CUES[ci].k)}catch(e){}}ci++}}
 function setBtn(){pi.setAttribute('d',playing?'M3 2 H8 V22 H3 Z M14 2 H19 V22 H14 Z':'M3 2 L20 12 L3 22 Z');pb.setAttribute('aria-label',playing?'Jeda':'Putar')}
 function loop(){
   if(!playing)return;
@@ -773,7 +812,7 @@ function jump(tt){big.hidden=true;const was=playing;if(was){stopAudio()}show(tt)
 pb.addEventListener('click',toggle);big.addEventListener('click',play);
 $('stage').addEventListener('click',toggle);
 seek.addEventListener('input',()=>jump(+seek.value/FPS));
-list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)jump(SC[+b.dataset.i].a+.001)});
+list.addEventListener('click',e=>{const b=e.target.closest('button');if(b)jump(SCO[+b.dataset.i].a+.001)});
 $('snd').addEventListener('change',e=>{opt.snd=e.target.checked;if(!opt.snd)stopAudio();else if(playing)startAudio(t)});
 $('sub').addEventListener('change',e=>{opt.sub=e.target.checked;show(t)});
 $('safe').addEventListener('change',e=>{opt.safe=e.target.checked;show(t)});
@@ -784,12 +823,16 @@ document.addEventListener('keydown',e=>{
   else if(e.key==='ArrowLeft'&&e.target!==seek){e.preventDefault();jump(t-1)}
   else if(e.key==='.'){jump(t+F)}else if(e.key===','){jump(t-F)}
 });
+seek.max=NF-1;$('tot').textContent='/ '+fmt(DUR);
 show(0);
 if(document.fonts)document.fonts.ready.then(()=>show(t));
-window.ANIM={DUR,FPS,frames:DUR*FPS,
+window.ANIM={DUR,FPS,frames:NF,
   renderMode(o={}){document.body.classList.add('render');opt.sub=o.sub!==false;opt.safe=false;big.hidden=true;draw(0)},
   frame(f){draw(f/FPS)},
-  async renderAudio(){const sr=44100,oc=new OfflineAudioContext(1,sr*DUR,sr),BB=mkBus(oc);CUES.forEach(c=>{try{c.f(BB,c.t)}catch(e){}});return wavB64(await oc.startRendering())}};
+  async renderAudio(o={}){const sr=44100,oc=new OfflineAudioContext(1,Math.ceil(sr*DUR),sr),BB=mkBus(oc);
+    if(o.stem==='vo')BB.m.gain.value=0;else{duck(BB,0,0);CUES.forEach(c=>{try{c.f(BB,c.t,c.k)}catch(e){}})}
+    if(window.VO_AUDIO&&o.stem!=='bg')playVO(BB,await decodeVO(oc),0,0);
+    return wavB64(await oc.startRendering())}};
 }
 </script>
 </body>
